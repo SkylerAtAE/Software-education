@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Weather App</h1>
+
+        <form method="POST" class="search-form">
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter a city name..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Search</button>
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        {% if weather %}
+            <div class="weather-card">
+                <div class="city-info">
+                    <h2>{{ weather.city }}, {{ weather.country }}</h2>
+                </div>
+                <div class="weather-content">
+                    <img
+                        src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+                        alt="{{ weather.description }}"
+                        class="weather-icon"
+                    >
+                    <div class="weather-details">
+                        <div class="temperature">{{ weather.temperature }}°C</div>
+                        <div class="description">{{ weather.description }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
