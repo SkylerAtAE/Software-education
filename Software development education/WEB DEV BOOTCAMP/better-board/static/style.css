@@ -1,0 +1,646 @@
+/* Better Board styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f5f7;
+  color: #172b4d;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem 0.5rem;
+}
+
+header h1 {
+  font-size: 1.6rem;
+}
+
+/* Logged-in user + logout button */
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #42526e;
+}
+
+.logout-btn {
+  border: 1px solid #dfe1e6;
+  background: #fff;
+  color: #42526e;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  background: #f4f5f7;
+}
+
+/* --- Auth pages (login / register) --- */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(9, 30, 66, 0.18);
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.auth-card h1 {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.auth-sub {
+  text-align: center;
+  color: #5e6c84;
+  font-size: 0.9rem;
+  margin-top: -0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.auth-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #42526e;
+}
+
+.auth-card input {
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.95rem;
+}
+
+.auth-card input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #4c9aff;
+  border-color: #4c9aff;
+}
+
+.auth-submit {
+  margin-top: 0.5rem;
+  border: none;
+  background: #0052cc;
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.6rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.auth-submit:hover {
+  background: #0747a6;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #5e6c84;
+}
+
+.auth-error {
+  background: #ffebe6;
+  color: #de350b;
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.tagline {
+  color: #5e6c84;
+  font-size: 0.9rem;
+}
+
+/* --- Layout: sidebar + board area --- */
+.layout {
+  display: flex;
+  align-items: stretch;
+}
+
+.sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  padding: 1rem;
+  border-right: 1px solid #dfe1e6;
+  background: #fafbfc;
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-head h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #5e6c84;
+}
+
+.ghost-btn {
+  border: 1px solid #dfe1e6;
+  background: #fff;
+  color: #42526e;
+  border-radius: 5px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.ghost-btn:hover {
+  background: #f4f5f7;
+}
+
+/* The "branches" tree: teams, then their boards as branches */
+.tree-team {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed #dfe1e6;
+}
+
+.tree-team-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tree-team-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.owner-badge {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #e3fcef;
+  color: #006644;
+  border-radius: 3px;
+  padding: 0.05rem 0.3rem;
+}
+
+.tree-members {
+  font-size: 0.72rem;
+  color: #7a869a;
+  margin: 0.15rem 0 0.5rem;
+}
+
+.tree-boards {
+  list-style: none;
+  border-left: 2px solid #c1c7d0; /* the "branch" line */
+  margin-left: 0.4rem;
+  padding-left: 0.5rem;
+}
+
+.tree-board {
+  position: relative;
+  padding: 0.3rem 0.5rem;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tree-board::before {
+  content: "";
+  position: absolute;
+  left: -0.5rem;
+  top: 50%;
+  width: 0.45rem;
+  height: 2px;
+  background: #c1c7d0; /* little branch stub */
+}
+
+.tree-board:hover {
+  background: #ebecf0;
+}
+
+.tree-board.active {
+  background: #deebff;
+  color: #0747a6;
+  font-weight: 600;
+}
+
+.tree-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.board-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.board-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1rem 2rem 0;
+}
+
+.board-head h2 {
+  font-size: 1.25rem;
+}
+
+.board-team {
+  font-size: 0.8rem;
+  color: #7a869a;
+}
+
+/* Board = horizontal row of columns */
+#board {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 2rem 2rem;
+  align-items: flex-start;
+  overflow-x: auto;
+}
+
+.column {
+  background: #ebecf0;
+  border-radius: 10px;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 0.75rem;
+}
+
+.column-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5e6c84;
+  margin-bottom: 0.75rem;
+  padding: 0 0.25rem;
+}
+
+/* Count badge next to each column title */
+.column-count {
+  background: #dfe1e6;
+  color: #42526e;
+  border-radius: 10px;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.75rem;
+  min-width: 1.4rem;
+  text-align: center;
+}
+
+/* Placeholder shown in an empty column */
+.empty-state {
+  border: 2px dashed #c1c7d0;
+  border-radius: 6px;
+  padding: 0.9rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #97a0af;
+}
+
+/* Highlight a column while a card is dragged over it */
+.column.drag-over {
+  background: #dfe3ec;
+  outline: 2px dashed #b3bac5;
+  outline-offset: -4px;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 20px;
+}
+
+/* A single card */
+.card {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.18);
+  cursor: grab;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* The card being dragged */
+.card.dragging {
+  opacity: 0.4;
+}
+
+/* Label chips along the top of a card */
+.card-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.35rem;
+}
+
+.chip {
+  display: inline-block;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
+}
+
+.card-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  padding-right: 1rem; /* leave room for the ✕ */
+}
+
+.card-desc {
+  font-size: 0.8rem;
+  color: #5e6c84;
+}
+
+/* Delete button — faded until the card is hovered */
+.card-delete {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  border: none;
+  background: transparent;
+  color: #97a0af;
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.25rem;
+  border-radius: 3px;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+
+.card:hover .card-delete {
+  opacity: 1;
+}
+
+.card-delete:hover {
+  background: #ffebe6;
+  color: #de350b;
+}
+
+/* Card edit mode */
+.card.editing {
+  cursor: default;
+  box-shadow: 0 0 0 2px #4c9aff, 0 1px 3px rgba(9, 30, 66, 0.25);
+}
+
+.edit-title,
+.edit-desc {
+  width: 100%;
+  border: 1px solid #dfe1e6;
+  border-radius: 4px;
+  padding: 0.35rem 0.45rem;
+  font: inherit;
+  margin-bottom: 0.4rem;
+}
+
+.edit-title {
+  font-weight: 600;
+}
+
+.edit-desc {
+  font-size: 0.8rem;
+  resize: vertical;
+  min-height: 2.5rem;
+}
+
+/* Label picker in edit mode */
+.edit-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.label-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.label-option input {
+  margin: 0;
+  cursor: pointer;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.edit-actions button {
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.edit-save {
+  background: #0052cc;
+  color: #fff;
+}
+
+.edit-save:hover {
+  background: #0747a6;
+}
+
+.edit-cancel {
+  background: #ebecf0;
+  color: #42526e;
+}
+
+.edit-cancel:hover {
+  background: #dfe1e6;
+}
+
+/* Quick-add input at the bottom of each column */
+.quick-add {
+  margin-top: 0.5rem;
+}
+
+.quick-add input {
+  width: 100%;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.88rem;
+  background: transparent;
+  color: #172b4d;
+}
+
+.quick-add input::placeholder {
+  color: #5e6c84;
+}
+
+.quick-add input:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #4c9aff;
+}
+
+/* --- Card detail / comments overlay --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 30, 66, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1rem;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.detail {
+  position: relative;
+  background: #fff;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 520px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 28px rgba(9, 30, 66, 0.3);
+}
+
+.detail-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  color: #7a869a;
+  cursor: pointer;
+}
+
+.detail-title {
+  width: 100%;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.detail-col {
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  padding: 0.4rem;
+  margin-bottom: 0.6rem;
+  font: inherit;
+}
+
+.detail-desc {
+  width: 100%;
+  min-height: 4rem;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+  resize: vertical;
+  margin-bottom: 0.6rem;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Comments */
+.comments {
+  border-top: 1px solid #ebecf0;
+  padding-top: 1rem;
+}
+
+.comments h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5e6c84;
+  margin-bottom: 0.6rem;
+}
+
+.comment {
+  background: #f4f5f7;
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.comment-meta {
+  font-size: 0.7rem;
+  color: #7a869a;
+  margin-bottom: 0.2rem;
+}
+
+.comment-body {
+  font-size: 0.88rem;
+}
+
+.comment-empty {
+  font-size: 0.82rem;
+  color: #97a0af;
+  margin-bottom: 0.5rem;
+}
+
+.comment-form input {
+  width: 100%;
+  border: 1px solid #dfe1e6;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  font: inherit;
+}
+
+.comment-form input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #4c9aff;
+  border-color: #4c9aff;
+}

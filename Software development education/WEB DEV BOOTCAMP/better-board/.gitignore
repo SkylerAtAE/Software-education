@@ -1,0 +1,11 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.pyc
+
+# Local board data (not source code)
+cards.json
+board.db
+
+# Generated session-signing key — must never be committed
+.secret_key

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Better Board</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Better Board</h1>
+      <p class="tagline">A board like Jira — but lighter.</p>
+    </div>
+    <div class="user-area">
+      <span class="user-name">{{ username }}</span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <button type="submit" class="logout-btn">Log out</button>
+      </form>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar: the "branches" tree of teams -> boards. -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>Teams &amp; Boards</h2>
+        <button id="new-team" class="ghost-btn" title="Create a team">+ Team</button>
+      </div>
+      <nav id="tree" class="tree"><!-- built by board.js --></nav>
+    </aside>
+
+    <!-- Main board area: columns are rendered dynamically per board. -->
+    <main class="board-area">
+      <div class="board-head">
+        <h2 id="board-name">Select a board</h2>
+        <span id="board-team" class="board-team"></span>
+      </div>
+      <div id="board" class="board"><!-- columns built by board.js --></div>
+    </main>
+  </div>
+
+  <!-- Card detail / comments panel (hidden until a card is opened). -->
+  <div id="overlay" class="overlay hidden">
+    <div class="detail" id="detail"><!-- built by board.js --></div>
+  </div>
+
+  <script>
+    window.LABELS = {{ labels | tojson }};
+    window.TEMPLATES = {{ templates | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='board.js') }}"></script>
+</body>
+</html>
