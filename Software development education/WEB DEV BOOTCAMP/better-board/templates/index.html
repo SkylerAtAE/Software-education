@@ -5,14 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Better Board</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    // Toggle dark mode and remember the choice in the browser.
+    function updateThemeIcon() {
+      var b = document.getElementById("theme-toggle");
+      if (b) b.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    }
+    function toggleTheme() {
+      var dark = document.body.classList.toggle("dark");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      updateThemeIcon();
+    }
+  </script>
 </head>
 <body>
+  <script>
+    // Apply the saved theme immediately to avoid a flash of the wrong colors.
+    if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+  </script>
   <header>
     <div>
       <h1>Better Board</h1>
       <p class="tagline">A board like Jira — but lighter.</p>
     </div>
     <div class="user-area">
+      <button id="theme-toggle" class="theme-toggle" type="button" title="Toggle dark mode" onclick="toggleTheme()">🌙</button>
       <span class="user-name">{{ username }}</span>
       <form method="post" action="{{ url_for('logout') }}">
         <button type="submit" class="logout-btn">Log out</button>
@@ -50,5 +67,6 @@
     window.TEMPLATES = {{ templates | tojson }};
   </script>
   <script src="{{ url_for('static', filename='board.js') }}"></script>
+  <script>updateThemeIcon();</script>
 </body>
 </html>

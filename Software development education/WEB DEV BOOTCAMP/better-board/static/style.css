@@ -644,3 +644,172 @@ header h1 {
   box-shadow: 0 0 0 2px #4c9aff;
   border-color: #4c9aff;
 }
+
+/* --- Theme toggle button --- */
+.theme-toggle {
+  border: 1px solid #dfe1e6;
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.55rem;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: #f4f5f7;
+}
+
+/* On the login/register pages, float it in the top-right corner. */
+.auth-page .theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+}
+
+/* --- Dark mode --- */
+/* Layered on top of the light theme: adding `dark` to <body> remaps the
+   surfaces and text. Colored chips/buttons keep their hues on purpose. */
+body.dark {
+  background: #1d2125;
+  color: #c7d1db;
+}
+
+body.dark .tagline,
+body.dark .sidebar-head h2,
+body.dark .column-title,
+body.dark .board-team,
+body.dark .tree-members,
+body.dark .comment-meta,
+body.dark .comment-empty,
+body.dark .auth-sub,
+body.dark .comments h3,
+body.dark .auth-switch {
+  color: #8c9bab;
+}
+
+body.dark .user-name,
+body.dark .auth-card label {
+  color: #b5c0cc;
+}
+
+body.dark .sidebar {
+  background: #22272b;
+  border-right-color: #3c454d;
+}
+
+body.dark .tree-team {
+  border-bottom-color: #3c454d;
+}
+
+body.dark .tree-boards {
+  border-left-color: #4b555d;
+}
+
+body.dark .tree-board::before {
+  background: #4b555d;
+}
+
+body.dark .tree-board:hover {
+  background: #2c333a;
+}
+
+body.dark .tree-board.active {
+  background: #1c3a5e;
+  color: #9ec5fe;
+}
+
+body.dark .logout-btn,
+body.dark .ghost-btn,
+body.dark .theme-toggle {
+  background: #2c333a;
+  border-color: #3c454d;
+  color: #c7d1db;
+}
+
+body.dark .logout-btn:hover,
+body.dark .ghost-btn:hover,
+body.dark .theme-toggle:hover {
+  background: #353c44;
+}
+
+body.dark .column {
+  background: #22272b;
+}
+
+body.dark .column-count {
+  background: #3c454d;
+  color: #c7d1db;
+}
+
+body.dark .column.drag-over {
+  background: #2c333a;
+  outline-color: #5c6670;
+}
+
+body.dark .empty-state {
+  border-color: #3c454d;
+  color: #7a869a;
+}
+
+body.dark .card {
+  background: #2c333a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .card-desc {
+  color: #8c9bab;
+}
+
+body.dark .card-delete {
+  color: #7a869a;
+}
+
+body.dark .card-delete:hover {
+  background: #4a1d16;
+  color: #ff8f73;
+}
+
+body.dark .quick-add input {
+  color: #c7d1db;
+}
+
+body.dark .quick-add input::placeholder {
+  color: #8c9bab;
+}
+
+body.dark .quick-add input:focus {
+  background: #2c333a;
+}
+
+body.dark .detail,
+body.dark .auth-card {
+  background: #282e33;
+}
+
+body.dark .detail-title,
+body.dark .detail-col,
+body.dark .detail-desc,
+body.dark .comment-form input,
+body.dark .auth-card input {
+  background: #2c333a;
+  border-color: #3c454d;
+  color: #c7d1db;
+}
+
+body.dark .detail-close {
+  color: #8c9bab;
+}
+
+body.dark .comments {
+  border-top-color: #3c454d;
+}
+
+body.dark .comment {
+  background: #1d2125;
+}
+
+body.dark .edit-cancel {
+  background: #3c454d;
+  color: #c7d1db;
+}
